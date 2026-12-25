@@ -304,39 +304,39 @@ body.assembly aside hr{width:1px;height:17px;margin:0 2px}
 #picker.survey-trigger #figureIndex{border-left:1px solid #956b4c45;border-radius:0 32px 32px 0}
 #picker.survey-trigger button:is(:hover,:focus-visible){background:#b6764014}
 @media(max-width:720px){#resourceNote{top:28%}}
-body.detail #picker:has(#roofClay){max-width:min(94vw,920px);overflow-x:auto;scrollbar-width:none;overscroll-behavior:contain}
-#picker:has(#roofClay) button{padding:9px 12px;flex:none}
-@media(max-width:1170px){body.detail #picker:has(#roofClay){max-width:74vw}#picker:has(#roofClay) button{font-size:12px;padding:9px 10px}}
-@media(max-width:720px){body.detail #picker:has(#roofClay){width:95vw;max-width:95vw;display:flex;justify-content:flex-start;flex-wrap:wrap;justify-content:center;gap:1px 0;padding:4px 2px;border-radius:19px}#picker:has(#roofClay) button{font-size:12px;padding:7px 9px;letter-spacing:0}#picker:has(#roofClay) button:nth-child(-n+5){flex:0 0 18.8%}#picker:has(#roofClay) .inspect{margin-left:0}}
-/* Leave a clear hit area between the twelve roof controls, title and sunlight. */
+body.detail.roof-view #picker{max-width:min(94vw,920px);overflow-x:auto;scrollbar-width:none;overscroll-behavior:contain}
+.roof-view #picker button{padding:9px 12px;flex:none}
+@media(max-width:1170px){body.detail.roof-view #picker{max-width:74vw}.roof-view #picker button{font-size:12px;padding:9px 10px}}
+@media(max-width:720px){body.detail.roof-view #picker:not(:empty){width:95vw;max-width:95vw;display:flex;flex-wrap:wrap;justify-content:center;gap:1px 0;padding:4px 2px;border-radius:19px}body.detail.roof-view #picker button{flex:0 0 16.6%;min-width:0;font-size:12px;padding:8px 0;letter-spacing:0;white-space:nowrap}}
+/* Leave a clear hit area between the roof controls, title and sunlight. */
 @media(min-width:1006px) and (max-width:1600px){
- body.detail #picker:has(#roofClay) button{font-size:13px;letter-spacing:0;padding:9px 8px}
- body.detail:has(#roofClay) header{gap:11px}
- body.detail:has(#roofClay) header h1{font-size:25px}
- body.detail:has(#roofClay) header svg{width:36px;height:52px}
+ body.detail.roof-view #picker button{font-size:13px;letter-spacing:0;padding:9px 8px}
+ body.detail.roof-view header{gap:11px}
+ body.detail.roof-view header h1{font-size:25px}
+ body.detail.roof-view header svg{width:36px;height:52px}
 }
 @media(min-width:1006px) and (max-width:1250px){
- body.detail #picker:has(#roofClay) button{font-size:12px;padding:9px 6px}
- body.detail:has(#roofClay) header h1{font-size:20px}
- body.detail:has(#roofClay) header small{font-size:10px;letter-spacing:.08em}
- body.detail:has(#roofClay) #tools{gap:5px}
- body.detail:has(#roofClay) #tools :is(#compare,#daybutton){padding:0 9px;gap:4px;font-size:13px}
+ body.detail.roof-view #picker button{font-size:12px;padding:9px 6px}
+ body.detail.roof-view header h1{font-size:20px}
+ body.detail.roof-view header small{font-size:10px;letter-spacing:.08em}
+ body.detail.roof-view #tools{gap:5px}
+ body.detail.roof-view #tools :is(#compare,#daybutton){padding:0 9px;gap:4px;font-size:13px}
 }
 @media(min-width:1006px) and (max-width:1070px){
- body.detail #picker:has(#roofClay) button{padding-inline:5px}
+ body.detail.roof-view #picker button{padding-inline:5px}
 }
 @media(min-width:1461px) and (max-width:1600px){
- body.detail:has(#roofClay) #picker{left:47%}
+ body.detail.roof-view #picker{left:47%}
 }
 @media(min-width:711px) and (max-width:1005px){
- body.detail #picker:has(#roofClay){top:calc(5% + 60px);bottom:auto;max-width:94vw}
- body.detail #picker:has(#roofClay) button{font-size:12px;letter-spacing:0;padding:8px 8px}
+ body.detail.roof-view #picker{top:calc(5% + 60px);bottom:auto;max-width:94vw}
+ body.detail.roof-view #picker button{font-size:12px;letter-spacing:0;padding:8px 8px}
 }
 @media(max-height:600px) and (max-width:1005px){
- body.detail:has(#roofClay) header{display:none}
- body.detail #picker:has(#roofClay){left:50%;transform:translateX(-50%);top:calc(3% + 47px);bottom:auto;max-width:95vw}
- body.detail #picker:has(#roofClay) button{padding:5px 6px}
- body.detail:has(#roofClay) #tools{top:2.5%}
+ body.detail.roof-view header{display:none}
+ body.detail.roof-view #picker{left:50%;transform:translateX(-50%);top:calc(3% + 47px);bottom:auto;max-width:95vw}
+ body.detail.roof-view #picker button{padding-block:5px}
+ body.detail.roof-view #tools{top:2.5%}
 }
 #ref101{font-size:12px;letter-spacing:.05em}
 #studio101{display:none}
