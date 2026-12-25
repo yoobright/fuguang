@@ -91,12 +91,13 @@ if(!window.templeStart.stopped){
   const p=document.getElementById('phase')
   if(p)p.textContent='正在读取第 '+match[2]+' 号造像…'
  }else if(/^#(?:altar(?:-clay)?|beam58)$/.test(location.hash)){
-  preload.push('portrait',2)
+  preload.push(2)
+  if(location.hash.endsWith('-clay'))preload.push('portrait')
   if(!location.hash.endsWith('-clay'))preload.push('trim')
  }
   const loadHall=attempt=>{
   const s=document.createElement('script')
-  s.src="app.js?v=c0fba4dcc2d3"+(attempt?'&retry=1':'');s.fetchPriority='high'
+  s.src="app.js?v=d8c5044cda71"+(attempt?'&retry=1':'');s.fetchPriority='high'
   s.onerror=()=>attempt?window.templeStart.fail('script'):setTimeout(()=>loadHall(1),350)
   document.head.appendChild(s)
  }

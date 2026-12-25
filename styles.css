@@ -60,12 +60,6 @@ nav button{transition:none}
 #archive figure{grid-template-columns:minmax(0,1fr)}
 @media(max-width:850px) and (min-height:601px){#archive[open]{grid-template-columns:minmax(0,1fr)}#archive .list{flex:none;height:68px}#archive .list button{width:60px;flex:0 0 60px}}
 @media(max-height:600px){#archive .list button{height:auto}}
-
-#studytools{display:none;position:fixed;z-index:2;top:50%;left:3.65%;transform:translateY(-50%);gap:8px;flex-direction:column;align-items:stretch}
-#studytools button{padding:11px 16px;border-radius:24px;gap:10px;background:#2c211bd6;color:#fff5de;border:1px solid #ffffff50;backdrop-filter:blur(10px);font-size:13px;letter-spacing:.08em}
-#studytools button svg{width:17px;height:17px}
-#studytools button.active,#studytools button:hover{background:#fff6e6;color:#893b27}
-.studio #studytools,.altar #studytools{display:flex}
 .studio{background:radial-gradient(ellipse at 50% 47%,#524438 0%,#2d2520 49%,#161310 88%,#14120f)}
 .studio #dir{display:none}
 .studio #hint,.studio #picker{color:#f3dfbc}
@@ -76,15 +70,14 @@ nav button{transition:none}
 #tools .blenderlink svg{width:16px}
 #about a.blenderlink{font-size:16px;margin-top:14px}
 @media(max-width:1310px){#tools .blenderlink{position:fixed;bottom:6.4%;left:3.6%}body:not(.studio) #tools .blenderlink{display:none}}
-@media(max-width:1000px){#tools .blenderlink{display:none}#studytools button{padding:10px 11px;font-size:12px}#studytools button svg{display:none}.detail #picker:not(:empty){top:12%}.studio #picker:not(:empty){top:11%}}
-@media(max-width:850px){.studio aside,.altar aside{top:49%;flex-direction:column}.studio #picker:not(:empty),.altar #picker:not(:empty){bottom:auto;top:13%;height:auto}#studytools button{padding:9px 10px}.detail #picker .inspect{margin-left:2px}}
+@media(max-width:1000px){#tools .blenderlink{display:none}.detail #picker:not(:empty){top:12%}.studio #picker:not(:empty){top:11%}}
+@media(max-width:850px){.studio aside,.altar aside{top:49%;flex-direction:column}.studio #picker:not(:empty),.altar #picker:not(:empty){bottom:auto;top:13%;height:auto}.detail #picker .inspect{margin-left:2px}}
 @media(max-width:700px){.studio #picker:not(:empty),.altar #picker:not(:empty){top:11%;padding:3px}.studio #tools,.altar #tools{top:2.5%;right:3%;gap:4px}.studio header,.altar header{top:2.5%}.studio header small,.altar header small{display:none}.studio header svg,.altar header svg{width:25px;height:38px}.studio header h1,.altar header h1{font-size:18px;margin:0;letter-spacing:.02em}.studio #tools>*,.altar #tools>*{height:31px;width:31px}.detail #tools #compare{width:auto;padding:0 9px}.studio #tools #compare svg,.altar #tools #compare svg{display:none}.studio aside,.altar aside{top:47%;right:2%;transform:translateY(-50%);padding:1px}.studio aside button,.altar aside button{width:30px;height:34px}
 .studio aside button svg,.altar aside button svg{width:17px}
-#studytools{flex-direction:row;top:auto;bottom:calc(7% + 65px);left:50%;transform:translateX(-50%);gap:5px;white-space:nowrap}#studytools button{font-size:12px;padding:8px 9px}
 .altar #dir{display:none}
 }
-@media(max-width:374px){.studio header svg,.altar header svg{display:none}.detail #picker button{padding:9px 6px}.studio #tools,.altar #tools{gap:2px}#studytools button{font-size:11px;padding:7px 6px}}
-@media(max-height:600px) and (orientation:landscape){.studio header,.altar header{display:none}.studio #picker:not(:empty),.altar #picker:not(:empty){top:2%}.studio #tools,.altar #tools{top:2%}#studytools{left:2%;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;gap:4px}#studytools button{padding:6px 9px;font-size:11px}}
+@media(max-width:374px){.studio header svg,.altar header svg{display:none}.detail #picker button{padding:9px 6px}.studio #tools,.altar #tools{gap:2px}}
+@media(max-height:600px) and (orientation:landscape){.studio header,.altar header{display:none}.studio #picker:not(:empty),.altar #picker:not(:empty){top:2%}.studio #tools,.altar #tools{top:2%}}
 #tools #daybutton{width:auto;border-radius:25px;padding:0 15px;gap:7px;font-weight:600}
 #daybutton svg{width:20px}
 #tools #daybutton.active{background:#95432c;color:#fff9ee;border-color:#a75c41}
@@ -133,23 +126,16 @@ body:has(#daypanel:not([hidden])) aside{display:none}
 #periods{margin-bottom:4px}
 #periods button{height:24px}
 #daypanel strong{font-size:15px}
-body:has(#daypanel:not([hidden])) nav,body:has(#daypanel:not([hidden])) #studytools,body:has(#daypanel:not([hidden])) #hint{visibility:hidden}
+body:has(#daypanel:not([hidden])) nav,body:has(#daypanel:not([hidden])) #hint{visibility:hidden}
 .studio #tools #compare,.altar #tools #compare{height:32px}
 .studio #picker button,.altar #picker button{padding:8px 7px}
 }
 @media(max-width:409px){.detail header h1{font-size:16px}.studio #tools #daybutton svg,.altar #tools #daybutton svg{display:none}.studio header h1,.altar header h1{font-size:16px}.detail #tools #compare{padding:0 8px}.studio header,.altar header{gap:5px}}
 @media(max-width:354px){.studio header svg,.altar header svg{display:none}.studio header h1,.altar header h1{font-size:15px}.studio #picker button,.altar #picker button{padding:8px 5px}}
 @media(max-height:610px)and (orientation:landscape){#daypanel{top:14%;right:2%;left:auto;bottom:auto;max-height:83%;width:268px;overflow:auto}#daypanel .sketch{display:none}#daypanel label{height:27px}#daypanel .dials{padding:7px 11px}#daypanel strong{font-size:14px}.detail #picker:not(:empty){left:2%;transform:none;top:2%}}
-@media(min-width:701px) and (max-height:750px){#studytools{gap:6px}#studytools button{padding:8px 13px}}
-@media(max-width:700px){
- #studytools{gap:3px;max-width:100vw}
- #studytools button{padding:9px 1.65vw;font-size:clamp(10px,3vw,12px);letter-spacing:.03em}
-}
-@media(max-height:500px)and (orientation:landscape){
- #studytools{gap:3px;top:49%;max-height:72vh;flex-flow:column wrap;left:1%;width:auto}
- #studytools button{font-size:10px;padding:5px 10px;letter-spacing:0}
- #studytools button svg{display:none}
-}
+
+
+
 #picker .match{padding-left:5px;color:#f1cf94;letter-spacing:.09em}
 #proof{padding:0;margin:auto;max-width:96vw;max-height:94dvh;background:#f6f0e4;color:#3c2c22;border-radius:17px;overflow:auto;border:none}
 #proof[open]{display:flex;align-items:stretch}
@@ -173,8 +159,7 @@ body:has(#daypanel:not([hidden])) nav,body:has(#daypanel:not([hidden])) #studyto
 #proof #proofClose{position:absolute;top:10px;right:10px;background:none;color:#654436;font:24px/1 sans-serif}
 #proofnav{display:flex;background:#eae0d1;border-radius:23px;padding:3px;white-space:nowrap}
 #proofnav button{padding:7px 12px}
-#proof #proofClay{border:1px solid #a87754;color:#7a3e26;padding:7px 20px}
-#proof button:hover,#proof #proofClay:hover{color:#fff4e0;background:#87452d}
+#proof button:hover{color:#fff4e0;background:#87452d}
 #proof p{font:14px/1.92 'Noto Serif CJK SC',serif;margin:18px 0;color:#533d2f}
 #proof .instructions{font-weight:bold;font-size:14px;letter-spacing:.12em}
 #splitnote{font:12px/1.8 sans-serif;color:#846045;margin:5px 0 15px;font-variant-numeric:tabular-nums}
@@ -183,18 +168,18 @@ body:has(#daypanel:not([hidden])) nav,body:has(#daypanel:not([hidden])) #studyto
 #proof a{font-size:12px;display:block;color:#87452d;text-decoration:none;padding:4px 0}
 @media(max-width:1100px){#picker .match{padding:8px 7px}.studio #picker:not(:empty),.altar #picker:not(:empty){top:calc(5% + 51px)}}
 @media(max-height:695px)and (min-width:691px){#proof .paper{width:300px;padding:22px}#proof p{margin:9px 0}#proof .sourcelist{margin-top:10px}#proof h2{margin:7px 0 9px}#proof .instructions{display:none}#proof .sourcelist p{margin:6px 0}}
-@media(max-width:700px){#picker .match{padding:5px 4px!important}#proof[open]{flex-direction:column;width:min(420px,94vw)}#register{width:min(100%,43dvh);background:#201815}#proof{background:#201815}#proof .paper{background:#f6f0e4;width:100%;display:grid;grid-template-columns:auto auto;gap:10px 6px;padding:14px 17px}#proof h2,#proof .eyebrow,#proof .instructions,#splitnote{display:none}#proof p,#proof .sourcelist{grid-column:span 2;margin:0;font-size:12px;line-height:1.75}#proof #proofClay{grid-area:1/2;font-size:11px;padding:5px 8px;justify-self:end}#proofnav button{font-size:12px;padding:6px 9px}#proof #proofClose{position:fixed;right:5%;top:5%;color:#fffcf5;background:#241d18ab;z-index:7;border:1px solid #eee6}#proof .sourcelist p{margin:7px 0}#proof a{font-size:11px}}
+@media(max-width:700px){#picker .match{padding:5px 4px!important}#proof[open]{flex-direction:column;width:min(420px,94vw)}#register{width:min(100%,43dvh);background:#201815}#proof{background:#201815}#proof .paper{background:#f6f0e4;width:100%;display:grid;grid-template-columns:auto auto;gap:10px 6px;padding:14px 17px}#proof h2,#proof .eyebrow,#proof .instructions,#splitnote{display:none}#proof p,#proof .sourcelist{grid-column:span 2;margin:0;font-size:12px;line-height:1.75}#proofnav button{font-size:12px;padding:6px 9px}#proof #proofClose{position:fixed;right:5%;top:5%;color:#fffcf5;background:#241d18ab;z-index:7;border:1px solid #eee6}#proof .sourcelist p{margin:7px 0}#proof a{font-size:11px}}
 @media(max-width:395px){.studio #picker button,.altar #picker button{font-size:11px;padding:8px 5px}}
 #proofnav button.active,#proofnav button.active:hover{background:#863c25;color:#fff7ea}
 #proof #proofnav button{transition:none}
-@media(max-height:796px)and (min-width:701px){#studytools{gap:5px}#studytools button{padding:7px 12px}}
-@media(max-width:700px){#studytools button{padding:9px 1.36vw;font-size:clamp(10px,2.8vw,12px)}#studytools{gap:2px}}
-@media(max-width:375px){#studytools button{padding:8px 1.18vw;font-size:10px}}
-@media(max-height:660px) and (min-width:700px){#studytools{gap:4px}#studytools button{padding:5px 11px}}
+
+
+
+
 @media(max-width:700px) and (orientation:portrait){.detail:not(.studio):not(.altar) #picker:not(:empty){top:17.6%}}
  @media(max-width:500px){#about a[download],#about a.blenderlink{font-size:13px;max-width:100%;white-space:normal;line-height:1.55;box-sizing:border-box;padding:8px 13px}}
- @media(max-width:441px){#studytools{gap:3px}#studytools button{letter-spacing:0;padding:9px 1.39vw;font-size:2.83vw}}
- @media(max-height:495px) and (orientation:landscape){#studytools{max-height:70vh;overflow-y:auto;gap:3px}#studytools button{font-size:11px;padding:4px 8px}}
+
+
  #survey{width:min(1190px,calc(100vw - 54px));padding:0;max-height:94dvh;max-width:100%;background:#faf7ee;border:0;line-height:1.5;box-shadow:0 12px 90px #23170e53;scrollbar-width:thin;--split:47%}
 #survey::backdrop{background:#21190fb8;backdrop-filter:blur(9px)}
 #survey button{float:none;font-size:14px;letter-spacing:.04em;transition:none}
@@ -258,30 +243,17 @@ body:has(#daypanel:not([hidden])) nav,body:has(#daypanel:not([hidden])) #studyto
 @media(max-width:1150px){#picker.survey-trigger button{font-size:13px;padding:8px 11px;gap:4px}}
 @media(max-width:700px){#picker.survey-trigger button{font-size:12px;padding:7px 10px}}
 @media(max-height:560px)and (orientation:landscape){#picker.survey-trigger button{font-size:11px;padding:6px 8px}#picker.survey-trigger svg{display:none}}
-
-body.assembly #studytools{
- flex-flow:row nowrap;bottom:calc(6% + 77px);left:50%;transform:translateX(-50%);
- top:auto;gap:5px;white-space:nowrap;width:auto;max-height:none
-}
-body.assembly #studytools button{font-size:12px;letter-spacing:.04em;padding:9px 16px}
 body.assembly aside{flex-direction:row;top:auto;bottom:calc(6% + 75px);transform:none;right:3.5%;height:auto}
 body.assembly aside hr{width:1px;height:17px;margin:0 2px}
 @media(max-width:990px){
- body.assembly #studytools button{padding:8px 12px}
  body.assembly aside{bottom:auto;top:22%}
 }
 @media(max-width:700px){
- body.assembly #studytools{bottom:20%;gap:3px}
- body.assembly #studytools button{padding:9px min(2.2vw,12px);font-size:min(3.1vw,12px)}
  body.assembly aside{right:auto;left:50%;top:auto;bottom:27%;transform:translateX(-50%)}
 }
-@media(max-height:680px) and (min-width:701px){
- body.assembly #studytools,body.assembly aside{bottom:calc(4% + 62px);top:auto}
- body.assembly #studytools button{padding:6px 11px}
+@media(max-height:680px) and (min-width:701px){body.assembly aside{bottom:calc(4% + 62px);top:auto}
 }
 @media(max-height:535px){
- body.assembly #studytools{bottom:calc(4% + 49px)}
- body.assembly #studytools button{padding:5px 9px;font-size:11px}
  body.assembly aside{bottom:auto;top:20%;left:auto;right:2%;transform:none}
 }
 #picker .groupview{color:#ffdf9e;border-left:1px solid #fbe5c755;border-radius:0;padding-left:12px}
@@ -310,8 +282,6 @@ body.assembly aside hr{width:1px;height:17px;margin:0 2px}
 @media(max-width:366px) and (orientation:portrait){
  body.detail #picker:has(.groupview):not(:empty){top:calc(3% + 39px)}
  body.detail #picker:has(.groupview) button:nth-child(n+7){flex:1 0 23%}
- body.detail #studytools:has([title="斜后"]){gap:2px;max-width:99vw;justify-content:center}
- body.detail #studytools:has([title="斜后"]) button{padding-inline:1.04vw;font-size:min(2.86vw,10px)}
 }
 @media(max-height:600px) and (orientation:landscape) and (max-width:1100px){
  body.detail #picker:has(.groupview):not(:empty){
@@ -319,8 +289,6 @@ body.assembly aside hr{width:1px;height:17px;margin:0 2px}
   overflow-x:auto;scrollbar-width:none;padding:3px;flex-wrap:nowrap
  }
  body.detail #picker:has(.groupview) button{font-size:clamp(10px,1.82vw,12px);letter-spacing:0;flex:none;padding:6px clamp(3px,calc(3vw - 14px),9px)!important;margin:0}
- body.detail #studytools:has([title="斜后"]){top:50%;left:1.2%;max-height:68vh;flex-flow:column wrap;gap:3px;bottom:auto;transform:translateY(-50%)}
- body.detail #studytools:has([title="斜后"]) button{padding:4px 7px;font-size:11px}
 }
 
 
@@ -335,14 +303,11 @@ body.assembly aside hr{width:1px;height:17px;margin:0 2px}
  #picker.individual :is(#figurePrev,#figureNext){padding:4px 9px}
  .studio #picker.individual .groupview{display:none}
 }
-@media(max-width:380px){.studio #picker.individual button:first-child{display:none}}
-@media(min-width:1101px) and (max-width:1470px){
 
 
-}
-@media(min-width:1471px) and (max-width:1760px){}
-@media(min-width:720px) and (max-width:1100px) and (min-height:651px){}
-@media(max-width:366px) and (orientation:portrait){}
+
+
+
 #picker.survey-trigger #figureIndex{border-radius:0}
 
 
@@ -355,10 +320,7 @@ body.assembly aside hr{width:1px;height:17px;margin:0 2px}
 #resourceNote[hidden],#resourceNote button[hidden]{display:none}
 #resourceNote button{color:#f3d3a2;text-decoration:underline}
 #picker.survey-trigger #comparePlans{border-radius:32px 0 0 32px}
-@media(max-width:700px) and (orientation:portrait){
- body.detail #studytools:has([title="斜侧"]){width:96vw;gap:3px;justify-content:center}
- body.detail #studytools:has([title="斜侧"]) button{padding-inline:0;letter-spacing:0;flex:1 0 0;min-width:0;max-width:47px;justify-content:center;font-size:clamp(10px,2.9vw,12px)}
-}
+
 #picker.survey-trigger #figureIndex{border-left:1px solid #956b4c45;border-radius:0 32px 32px 0}
 #picker.survey-trigger button:is(:hover,:focus-visible){background:#b6764014}
 @media(max-width:720px){#resourceNote{top:28%}}
@@ -447,3 +409,13 @@ body.detail #picker:has(#roofClay){max-width:min(94vw,920px);overflow-x:auto;scr
 #boot summary{cursor:pointer}
 #boot [hidden],#boot .explain:empty{display:none!important}
 @media(max-height:460px){#boot{place-content:safe center;gap:8px}#boot img{width:min(330px,63vh)}#boot[data-error] img{display:none}}
+body:is(.altar,.studio) #picker:not(:empty){max-width:94vw;flex-wrap:wrap;justify-content:center}
+body:is(.altar,.studio) #picker button{white-space:nowrap}
+@media (min-width:851px) and (max-width:1250px){
+ body:is(.altar,.studio) #picker:not(:empty){max-width:67vw}
+ body:is(.altar,.studio) #picker button{font-size:12px;padding:9px 8px}
+}
+@media (max-width:850px){
+ body:is(.altar,.studio) #picker:not(:empty){width:max-content;max-width:95vw;gap:2px;align-items:center}
+ body:is(.altar,.studio) #picker button{font-size:clamp(11px,2.9vw,13px);padding:8px 7px;letter-spacing:0}
+}
