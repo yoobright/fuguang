@@ -96,7 +96,7 @@ if(!window.templeStart.stopped){
  }
   const loadHall=attempt=>{
   const s=document.createElement('script')
-  s.src="app.js?v=f48f047d3929"+(attempt?'&retry=1':'');s.fetchPriority='high'
+  s.src="app.js?v=70ab37b2d2ad"+(attempt?'&retry=1':'');s.fetchPriority='high'
   s.onerror=()=>attempt?window.templeStart.fail('script'):setTimeout(()=>loadHall(1),350)
   document.head.appendChild(s)
  }
@@ -106,7 +106,4 @@ if(!window.templeStart.stopped){
   l.rel='preload';l.as='fetch';l.href='assets/clay/'+key+'.z?v=74';l.crossOrigin='anonymous'
   document.head.appendChild(l)
  }
- if(!match)for(const name of ["foot.webp", "mineral.webp", "plaque.webp", "plate.webp", "relief.webp", "timber.webp"]){
-  const l=document.createElement('link');l.rel='preload';l.as='image';l.href='assets/base/'+name;l.crossOrigin='anonymous';document.head.appendChild(l)
- }
- }
+}
