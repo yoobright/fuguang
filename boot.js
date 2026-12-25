@@ -90,14 +90,21 @@ if(!window.templeStart.stopped){
   if(cards.includes(+match[2]))preload.push('card32-'+match[2])
   const p=document.getElementById('phase')
   if(p)p.textContent='正在读取第 '+match[2]+' 号造像…'
- }else if(/^#(?:altar(?:-clay)?|beam58)$/.test(location.hash)){
-  preload.push(2)
+ }else if(/^#(?:altar(?:-clay)?|shrine|beam58)$/.test(location.hash)){
+  preload.push(location.hash==='#beam58'?3:2)
   if(location.hash.endsWith('-clay'))preload.push('portrait')
-  if(!location.hash.endsWith('-clay'))preload.push('trim')
+  if(!location.hash.endsWith('-clay')){
+   const right=location.hash==='#beam58'
+   for(const file of ['fine/altar-fa94c1a4625d.webp',...(right?['clay/head10.webp?v=74','clay/maitreya.webp']:['clay/head5.webp?v=74','clay/shakyamuni.webp'])]){
+    const l=document.createElement('link')
+    l.rel='preload';l.as='image';l.href='assets/'+file
+    document.head.appendChild(l)
+   }
+  }
  }
   const loadHall=attempt=>{
   const s=document.createElement('script')
-  s.src="app.js?v=d8c5044cda71"+(attempt?'&retry=1':'');s.fetchPriority='high'
+  s.src="app.js?v=e7cd6a1d1163"+(attempt?'&retry=1':'');s.fetchPriority='high'
   s.onerror=()=>attempt?window.templeStart.fail('script'):setTimeout(()=>loadHall(1),350)
   document.head.appendChild(s)
  }
