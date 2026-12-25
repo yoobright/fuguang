@@ -1,28 +1,39 @@
 <!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>佛光寺 · 东大殿｜唐代建筑三维图录</title>
-<link rel="stylesheet" href="styles.css">
-
+<link rel="preload" as="image" fetchpriority="high" href="assets/elevation.png">
+<link rel="stylesheet" href="styles.css?v=4b4cbe066a75">
 
 
 <div id="resourceNote" hidden role="status"><span></span><button hidden>重试</button></div>
 <header><svg viewBox="0 0 46 62" stroke="#fff2d8"><rect x="1" y="1" width="44" height="60" rx="5" fill="#a23c28" stroke="none"/><path d="M6 23Q12 23 17 15H29Q34 23 40 23L37 26H9Z M16 12L17 15M30 12L29 15M10 29H36M13 29V45M33 29V45M18 45V33H28V45M23 34V45M9 45H37M6 49H40M14 20H32"/></svg><div><h1>佛光寺 · 东大殿</h1><small>山西五台　唐 · 大中十一年（857年）</small></div></header>
 <section id="daypanel" aria-label="日照调节" hidden>
 <div class="skybar">
-<div class="line"><strong>日照</strong><button id="sunReset" title="恢复初始日照">重置</button><button id="sunDone" aria-label="收起日照面板">×</button></div>
-<div class="sketch" aria-hidden="true">
-<svg viewBox="0 0 280 56" preserveAspectRatio="none">
-<circle id="orb" cx="188" cy="28" r="9" fill="#fff9cf"/>
-<path fill="#a97648" opacity=".32" d="M0 35L25 25 38 29 67 14 80 20 96 16 132 33 151 30 160 33 197 20 218 23 242 13 280 28V56H0Z"/>
-<path fill="#78482e" opacity=".45" d="M0 30L41 40 65 32 104 46 145 37 191 41 229 25 259 32 280 27V56H0Z"/>
-<path fill="#553728" opacity=".65" d="M0 47L29 44 61 49 103 39 144 49 173 43 216 47 247 39 280 41V56H0Z"/>
+<div class="line"><strong>日照</strong><button id="ref101" aria-haspopup="dialog">定位依据</button><button id="sunReset" title="恢复初始日照">重置</button><button id="sunDone" aria-label="收起日照面板">×</button></div>
+<div id="read101">
+<svg viewBox="-47 -47 94 94" role="img" aria-label="真北朝上，朱线为正门，绿点为树位，金点为太阳方位，虚线为投影方向">
+<circle r="36" fill="#fff9ef69" stroke="#82644080"/>
+<path d="M-36 0H36M0 -36V36" stroke="#80644b55" stroke-dasharray="1 3"/>
+<text y="-38" text-anchor="middle" fill="#693c29" font-size="10">北</text>
+<g id="plan101"><rect x="-20" y="-10" width="40" height="20" rx="1" fill="#75574227" stroke="#755742" stroke-width=".9"/><path d="M-20 10H20" stroke="#a4452a" stroke-width="2"/>
+<circle id="pineA101" r="2.8" fill="#435d3c"/><circle id="pineB101" r="2.8" fill="#435d3c"/></g>
+<g id="orb"><path d="M0 -36V0" stroke="#b55c18" stroke-width="1.6"/><path d="M0 0V36" stroke="#50382b" stroke-width="1.4" stroke-dasharray="3 2"/><circle cy="-36" r="5.4" fill="#ffc942" stroke="#ad5316" stroke-width="1.3"/></g>
 </svg>
+<div><div class="meta101">东大殿　殿向约 257°</div><div class="angle101">太阳方位 <b id="az101"></b></div><div class="angle101">太阳高度 <b id="alt101"></b></div></div>
 </div></div>
 <div class="dials">
-<div id="periods"><button data-preset="0">晨光</button><button data-preset="1">正午</button><button data-preset="2">斜阳</button><button data-preset="3">落日</button></div>
-<label>方位<input id="solarAz" type="range" min="0" max="360" step="1" value="298"><output for="solarAz"></output></label>
-<label>高度<input id="solarAlt" type="range" min="2" max="87" step="1" value="26"><output for="solarAlt"></output></label>
+<div id="modes101"><button id="clock101" aria-pressed="true">北京时间</button><button id="free101" aria-pressed="false">手动角度</button></div>
+<div id="calc101">
+<div id="calendar101"><input type="date" id="date101" min="1901-01-01" max="2099-12-31" aria-label="日照日期"><input type="time" id="time101" aria-label="北京时间"><button id="now101" title="获取当前北京时间">此刻</button></div>
+<input type="range" id="tick101" min="0" max="1439" step="1" aria-label="按分钟调节北京时间">
+<div id="periods"><button data-preset="0">晨光</button><button data-preset="1">正午</button><button data-preset="2">斜阳</button><button data-preset="3">傍晚</button></div>
+</div><div id="angles101" hidden>
+<label>方位<input id="solarAz" type="range" min="0" max="359.9" step="0.1" value="275.1"><output for="solarAz"></output></label>
+<label>高度<input id="solarAlt" type="range" min="0" max="89.9" step="0.1" value="27.8"><output for="solarAlt"></output></label>
+</div>
+<div id="shadow101"></div>
+<label id="source101">树影<select id="canopy101"><option value="1">双松 · 实景估位</option><option value="2">双松 · 地图与经幢校准</option><option value="0">关闭树影</option></select></label>
 <label>强度<input id="solarPow" type="range" min="0" max="200" step="1" value="100"><output for="solarPow"></output></label>
 <label id="fogDial">光束<input id="solarAir" type="range" min="0" max="200" step="1" value="100"><output for="solarAir"></output></label>
-<div class="line actions"><button id="lightToggle">关闭直射光</button><button id="walkIn">入殿看光影</button></div>
+<div id="studio101">单尊使用独立布光，入殿可查看场地日照。</div><div class="line actions"><button id="lightToggle">关闭直射光</button><button id="walkIn">入殿看光影</button></div>
 </div>
 </section>
 <div id="tools"></div><aside></aside><nav></nav>
@@ -75,7 +86,7 @@
 <dialog id="about"><button aria-label="关闭" onclick="this.parentNode.close()">×</button><h2>佛光寺东大殿</h2>
 <p>山西五台　唐大中十一年（857 年）</p>
 <p>本模型参考现存建筑和近年照片复原，保留后世重妆、修补与褪色。柱网面阔七间 34.15 米，进深四间 17.70 米。比例尺按当前观察中心估算。</p>
-<button id="pack">下载实景图录与来源索引（78 张照片及 8 幅局部）↓</button>
+<button id="pack">下载实景图录与来源索引（90 幅）↓</button>
 <h3>申遗档案与本次校正</h3><p>在全景或正面点击「测绘对照」，可叠看西立面与柱网图、查看三佛背光的 78 道截面及 43 项建筑尺寸。图纸配准有误差，隐蔽的梁架、脊刹和彩塑背面依据相邻轮廓推拟。实时版佛坛共 1,123,864 个三角面。狮身花片、甲裙铆钉、八辐、彩带和冠饰的细小纹样由材质表现，头面、手指和镂空卷草保留三维轮廓。近景柱身保留原轴线和端部直径，干缩裂隙按图录照片推拟。衣纹已重新分区，袖褶和膝间仍有局部拉伸。</p>
  <p>两端鸱吻依据西立面图塑形，窄背起伏参考 marroyo12 摄影局部与 Depth Anything V2 的相对深度。脊刹的双龙、力士和塔阁按第 329 页线图复原。釉色、背面和未标明的进深含推测。</p>
 <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:DSF9140-3_(44229116381).jpg">marroyo12 · 东大殿山面实景 · CC BY 2.0 ↗</a>
@@ -94,8 +105,16 @@
 <a href="https://www.dha.ac.cn/info/1425/3598.htm" target="_blank" rel="noopener">敦煌研究院 · 第 220 窟西壁佛龛</a>
 <a href="https://www.flickr.com/photos/200217583@N05/54184094804/" target="_blank" rel="noopener">佛光寺实景 · 弥勒手印</a>
 <a href="https://www.flickr.com/photos/200217583@N05/54183804491/" target="_blank" rel="noopener">佛光寺实景 · 弥勒手印侧向</a>
-<h3>日照与投影</h3>
-<p>大殿坐东朝西。方位角从正北顺时针计算，正西为 270°。太阳高度从地平线起算。四种预设用于观察形体，未按具体日期做天文推算。选择「入殿看光影」可观察日光穿过门洞、窗棂并落在殿内的效果。光束强度模拟空气中的散射，可调至零。单尊视图为独立布光，方便从各个方向观察造像。</p>
+<h3 id="basis101">日照与投影</h3>
+<p>据 <a href="https://www.openstreetmap.org/way/455554457" target="_blank" rel="noopener noreferrer">大殿四角</a>估算，殿心约在北纬 38.869107°、东经 113.387960°。正门外法线约 257°，即西偏南 13°。方位从真北顺时针起算。圆盘北向上，朱线表示正门，绿点为庭前两松，金点和虚线分别表示太阳与投影的方向。</p>
+<p>按北京时间（UTC+8）和<a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html" target="_blank" rel="noopener noreferrer">太阳位置算法</a>计算太阳中心的几何高度。默认用实景标注的 2024 年 5 月 23 日，以 17:05 演示斜阳，拍摄时刻未经确认。「此刻」取设备当前时间并换算为北京时间。正午按当地太阳过中天计算。太阳低于地平线时只保留展示照明。未计山体遮挡、天气与折射。手动模式可以设置自然日轨以外的角度，单尊视图使用独立布光。</p>
+<p>以殿心为原点，从庭院面向正门，向右为 X，向庭院为 Z。按 Patrick20242023 的<a href="https://commons.wikimedia.org/wiki/File:佛光寺东大殿左侧面.jpg" target="_blank" rel="noopener noreferrer">左侧</a>、<a href="https://commons.wikimedia.org/wiki/File:佛光寺东大殿右侧面.jpg" target="_blank" rel="noopener noreferrer">右侧</a>照片估算，北松与南松的树干中心（X，Z）约为（−5.3，17.0）、（6.5，17.2）米。地图模式把<a href="https://www.openstreetmap.org/node/9963400529" target="_blank" rel="noopener noreferrer">北松</a>、<a href="https://www.openstreetmap.org/node/9963400530" target="_blank" rel="noopener noreferrer">南松</a>相对<a href="https://www.openstreetmap.org/node/9965155831" target="_blank" rel="noopener noreferrer">经幢</a>的位置对齐到<a href="https://whc.unesco.org/uploads/nominations/1279.pdf#page=72" target="_blank" rel="noopener noreferrer">申遗总平面</a>，约为（−4.7，16.3）、（5.9，16.8）米。两种定位均为估算，误差可达米级。参考<a href="https://www.flickr.com/photos/livepine/8327250401/" target="_blank" rel="noopener noreferrer">正面远景</a>估计树高约 20 米、冠半径约 6 至 7 米。树干和树冠只参与遮光，枝叶分布为模拟。地图数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>。</p>
+<h3>从实拍看东大殿</h3>
+<p>在央视中文国际频道的五台山影像中，仰看<a href="#bay104" data-angle104>窗棂与檐底</a>（07:30），可见棂后灰网和里侧望板的朱色。退至<a href="#west104" data-angle104>西立面</a>（07:57），门扇下部逐渐褪成灰褐色。</p>
+<p>沿<a href="#turn104" data-angle104>南侧转角</a>（10:28）可见梁枋上方的灰皮缺损。对照<a href="#north102" data-angle104>北山墙</a>（10:39），墙脚的补灰遮住了几层砖缝。从<a href="#tile104" data-angle104>斜上方</a>（02:38、22:48）看，鸱吻侧面的绿釉比顶缘保留得更多。</p>
+<p>从<a href="#along105" data-angle104>檐前斜看</a>（22:08），可以对照几间门扇的明暗。走到<a href="#passage105" data-angle104>门边</a>（22:10），再细看<a href="#lock105" data-angle104>门环和门钉</a>（23:01），环底的磨亮处随视角变化。也可从<a href="#approach105" data-angle104>正阶前</a>仰看<a href="#board105" data-angle104>匾额上的彩画残迹</a>。视点和颜色据画面估算，阴影随模型日照变化。</p>
+<h3>山墙与窗棂</h3>
+<p>北窗分为两扇，靠正门的一扇下部可见短横格。两面山墙的砖裙各保留左、中、右三个孔口。窗格间距、孔缘及墙脚补抹范围参照<a href="https://commons.wikimedia.org/wiki/File:195201_五台山佛光寺.png" target="_blank" rel="noopener noreferrer">北墙斜向照片</a>和<a href="https://commons.wikimedia.org/wiki/File:佛光寺东大殿右面.jpg" target="_blank" rel="noopener noreferrer">南墙正面照片</a>估算。</p>
 <h3>斗拱与梁架</h3>
 <p>柱头为七铺作双杪双下昂，外挑至撩檐槫中心约 1.96 米。补间为五铺作双杪，第一跳施翼形栱。角部另设斜向构件。隐蔽榫卯、个别构件断面及木纹风化为推定。</p>
 <h3>佛坛彩塑</h3>
@@ -124,8 +143,7 @@
 <p style="font-size:12px;line-height:1.7">墙灰、门板和石料起伏取样于 Patrick20242023 的佛光寺照片，依 CC BY-SA 4.0 改编。</p></dialog>
 <dialog id="archive"><figure><div id="photo"><img alt="东大殿实景"></div><figcaption><button id="prev" aria-label="上一张">‹</button><div id="caption"></div><button id="next" aria-label="下一张">›</button></figcaption></figure><div class="album"><div class="toprow"><span id="count"></span><button aria-label="返回模型" onclick="document.querySelector('#archive').close()">×</button></div><div class="list"></div><p>点击照片可放大。摄影 <span id="author"></span><br><a id="credit" target="_blank" rel="noopener">原片与署名 ↗</a>　<a id="lic" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p></div></dialog>
 
-<script src="boot.js"></script>
-<script src="app.js" onerror="window.templeStart?.fail('script')"></script>
+<script src="boot.js?v=eb6878380fd0"></script>
 </html>
 <!--
 The MIT License
@@ -149,9 +167,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
-
--->
-<!--
 MIT License
 
 Copyright (c) 2023 Arjun Barrett
@@ -172,31 +187,4 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
--->
-<!--
-﻿# 墙面与铺地采样
-
-数值材质场 fine/relief.jpg 从下列现场照片限定区域提取局部明度起伏，去除光照梯度后分频合成。三个通道依次用于缓慢变化的灰浆颗粒分布、矿物颗粒和裂隙深度。材质图、其采样与衍生处理沿用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。作者均为 Patrick20242023，图源为 Wikimedia Commons。
-
-- [佛光寺东大殿右面](https://commons.wikimedia.org/wiki/File:佛光寺东大殿右面.jpg)，使用山墙朱色灰泥的明暗分布。
-- [佛光寺东大殿补间铺作正面视角](https://commons.wikimedia.org/wiki/File:佛光寺东大殿补间铺作正面视角.jpg)，使用风化漆面细节。
-- [佛光寺东大殿唐代覆盆莲花柱础](https://commons.wikimedia.org/wiki/File:佛光寺东大殿唐代覆盆莲花柱础.jpg)，使用柱下石材细节。
-
-门漆磨损、勒脚返潮和砖石缺口依据实景分布特征推拟，未逐块定位实物损伤。槛墙保留转角与收边。错缝、灰皮、磨损和泄水痕由 WebGL 材质表现。
-
-# 屋脊上的鸱吻和塔式脊刹
-
-图纸取自联合国教科文组织世界遗产中心《五台山》申遗档案，第 329 和 330 页的西立面给出正脊两处饰件，337 和 338 页为剖面控制。https://whc.unesco.org/uploads/nominations/1279.pdf#page=329
-原图尺寸标注和从图上推读的尺寸有别。室内地面为零，正吻顶高 15.55 m，中央脊刹顶约 14.85 m。纹样、胎体厚薄与残损程度有推测。
-
-marroyo12 拍摄的东大殿山面照片 DSF9140-3，源自 Wikimedia Commons，CC BY 2.0。
-https://commons.wikimedia.org/wiki/File:DSF9140-3_%2844229116381%29.jpg
-https://creativecommons.org/licenses/by/2.0/
-原片宽 3764 像素，高 2986 像素。所用局部的左上角是 (2750, 82)，宽 480 像素，高 458 像素。裁切、明度和相对深度图用于对比，并辅助制作正吻背棱的曲率、釉色和陶面颗粒。两端使用同一个造型镜像。核实到的清晰照片只展示一端的山面，背脊上深色小点没有当作穿孔。中央脊刹用测绘图确定轮廓，人物和双龙的进深、颜色与背面形体依据造型推拟。
-
-Depth Anything V2 Small，Lihe Yang 等，2024 年。Small 权重按 Apache 2.0 许可。网页与 Blender 工程只含处理后的数据。
-https://arxiv.org/abs/2406.09414
-https://huggingface.co/depth-anything/Depth-Anything-V2-Small
-
--->
+SOFTWARE.-->

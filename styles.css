@@ -104,11 +104,11 @@ nav button{transition:none}
 #periods button.active{background:#8d412c;color:white}
 #daypanel label{display:grid;align-items:center;gap:9px;grid-template-columns:30px 1fr 72px;height:39px;letter-spacing:.04em}
 #daypanel output{text-align:right;font:12px system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;color:#715242}
-#daypanel input{appearance:none;min-width:0;width:100%;background:transparent;height:28px;cursor:pointer;touch-action:none;margin:0;--rule:linear-gradient(to right,#98452d var(--progress),#ddcfbf var(--progress))}
-#daypanel input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:var(--rule)}
-#daypanel input::-moz-range-track{height:4px;border-radius:4px;background:var(--rule)}
-#daypanel input::-webkit-slider-thumb{appearance:none;background:#9a432d;height:15px;width:15px;border-radius:12px;box-shadow:0 0 0 2px #fffdf8,0 1px 6px #17131148;margin-top:-5.5px}
-#daypanel input::-moz-range-thumb{background:#98452d;width:15px;height:15px;border-radius:12px;border:2px solid white}
+#daypanel input[type=range]{appearance:none;min-width:0;width:100%;background:transparent;height:28px;cursor:pointer;touch-action:none;margin:0;--rule:linear-gradient(to right,#98452d var(--progress),#ddcfbf var(--progress))}
+#daypanel input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:var(--rule)}
+#daypanel input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--rule)}
+#daypanel input[type=range]::-webkit-slider-thumb{appearance:none;background:#9a432d;height:15px;width:15px;border-radius:12px;box-shadow:0 0 0 2px #fffdf8,0 1px 6px #17131148;margin-top:-5.5px}
+#daypanel input[type=range]::-moz-range-thumb{background:#98452d;width:15px;height:15px;border-radius:12px;border:2px solid white}
 #daypanel #fogDial{display:none}
 .altar #daypanel #fogDial{display:grid}
 #daypanel .actions{padding-top:10px;margin-top:7px;border-top:1px solid #9a744c30;justify-content:space-between}
@@ -350,7 +350,7 @@ body.assembly aside hr{width:1px;height:17px;margin:0 2px}
 
 #picker.survey-trigger #comparePlans:only-child{border-radius:32px;border:0}
 
-
+#picker.survey-trigger #comparePlans:only-child{border-radius:32px;border:0}
 #resourceNote{position:fixed;z-index:4;left:50%;top:22%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;font:13px system-ui;color:#fffaf0;white-space:nowrap;background:#34291fe0;border:1px solid #ffffff38;box-shadow:0 5px 18px #3821131c;border-radius:18px;padding:9px 17px}
 #resourceNote[hidden],#resourceNote button[hidden]{display:none}
 #resourceNote button{color:#f3d3a2;text-decoration:underline}
@@ -362,44 +362,78 @@ body.assembly aside hr{width:1px;height:17px;margin:0 2px}
 #picker.survey-trigger #figureIndex{border-left:1px solid #956b4c45;border-radius:0 32px 32px 0}
 #picker.survey-trigger button:is(:hover,:focus-visible){background:#b6764014}
 @media(max-width:720px){#resourceNote{top:28%}}
-
-
-body.detail #picker:has(#roofRecord){max-width:min(94vw,920px);overflow-x:auto;scrollbar-width:none;overscroll-behavior:contain}
-#picker:has(#roofRecord) button{padding:9px 12px;flex:none}
-@media(max-width:1170px){body.detail #picker:has(#roofRecord){max-width:74vw}#picker:has(#roofRecord) button{font-size:12px;padding:9px 10px}}
-@media(max-width:720px){body.detail #picker:has(#roofRecord){width:95vw;max-width:95vw;display:flex;justify-content:flex-start;flex-wrap:wrap;justify-content:center;gap:1px 0;padding:4px 2px;border-radius:19px}#picker:has(#roofRecord) button{font-size:12px;padding:7px 9px;letter-spacing:0}#picker:has(#roofRecord) button:nth-child(-n+5){flex:0 0 18.8%}#picker:has(#roofRecord) .inspect{margin-left:0}}
+body.detail #picker:has(#roofClay){max-width:min(94vw,920px);overflow-x:auto;scrollbar-width:none;overscroll-behavior:contain}
+#picker:has(#roofClay) button{padding:9px 12px;flex:none}
+@media(max-width:1170px){body.detail #picker:has(#roofClay){max-width:74vw}#picker:has(#roofClay) button{font-size:12px;padding:9px 10px}}
+@media(max-width:720px){body.detail #picker:has(#roofClay){width:95vw;max-width:95vw;display:flex;justify-content:flex-start;flex-wrap:wrap;justify-content:center;gap:1px 0;padding:4px 2px;border-radius:19px}#picker:has(#roofClay) button{font-size:12px;padding:7px 9px;letter-spacing:0}#picker:has(#roofClay) button:nth-child(-n+5){flex:0 0 18.8%}#picker:has(#roofClay) .inspect{margin-left:0}}
 /* Leave a clear hit area between the twelve roof controls, title and sunlight. */
 @media(min-width:1006px) and (max-width:1600px){
- body.detail #picker:has(#roofRecord) button{font-size:13px;letter-spacing:0;padding:9px 8px}
- body.detail:has(#roofRecord) header{gap:11px}
- body.detail:has(#roofRecord) header h1{font-size:25px}
- body.detail:has(#roofRecord) header svg{width:36px;height:52px}
+ body.detail #picker:has(#roofClay) button{font-size:13px;letter-spacing:0;padding:9px 8px}
+ body.detail:has(#roofClay) header{gap:11px}
+ body.detail:has(#roofClay) header h1{font-size:25px}
+ body.detail:has(#roofClay) header svg{width:36px;height:52px}
 }
 @media(min-width:1006px) and (max-width:1250px){
- body.detail #picker:has(#roofRecord) button{font-size:12px;padding:9px 6px}
- body.detail:has(#roofRecord) header h1{font-size:20px}
- body.detail:has(#roofRecord) header small{font-size:10px;letter-spacing:.08em}
- body.detail:has(#roofRecord) #tools{gap:5px}
- body.detail:has(#roofRecord) #tools :is(#compare,#daybutton){padding:0 9px;gap:4px;font-size:13px}
+ body.detail #picker:has(#roofClay) button{font-size:12px;padding:9px 6px}
+ body.detail:has(#roofClay) header h1{font-size:20px}
+ body.detail:has(#roofClay) header small{font-size:10px;letter-spacing:.08em}
+ body.detail:has(#roofClay) #tools{gap:5px}
+ body.detail:has(#roofClay) #tools :is(#compare,#daybutton){padding:0 9px;gap:4px;font-size:13px}
 }
 @media(min-width:1006px) and (max-width:1070px){
- body.detail #picker:has(#roofRecord) button{padding-inline:5px}
+ body.detail #picker:has(#roofClay) button{padding-inline:5px}
 }
 @media(min-width:1461px) and (max-width:1600px){
- body.detail:has(#roofRecord) #picker{left:47%}
+ body.detail:has(#roofClay) #picker{left:47%}
 }
 @media(min-width:711px) and (max-width:1005px){
- body.detail #picker:has(#roofRecord){top:calc(5% + 60px);bottom:auto;max-width:94vw}
- body.detail #picker:has(#roofRecord) button{font-size:12px;letter-spacing:0;padding:8px 8px}
+ body.detail #picker:has(#roofClay){top:calc(5% + 60px);bottom:auto;max-width:94vw}
+ body.detail #picker:has(#roofClay) button{font-size:12px;letter-spacing:0;padding:8px 8px}
 }
 @media(max-height:600px) and (max-width:1005px){
- body.detail:has(#roofRecord) header{display:none}
- body.detail #picker:has(#roofRecord){left:50%;transform:translateX(-50%);top:calc(3% + 47px);bottom:auto;max-width:95vw}
- body.detail #picker:has(#roofRecord) button{padding:5px 6px}
- body.detail:has(#roofRecord) #tools{top:2.5%}
+ body.detail:has(#roofClay) header{display:none}
+ body.detail #picker:has(#roofClay){left:50%;transform:translateX(-50%);top:calc(3% + 47px);bottom:auto;max-width:95vw}
+ body.detail #picker:has(#roofClay) button{padding:5px 6px}
+ body.detail:has(#roofClay) #tools{top:2.5%}
 }
-
-
+#ref101{font-size:12px;letter-spacing:.05em}
+#studio101{display:none}
+.studio #studio101{display:block;color:#773b25;font-size:12px;line-height:1.45;margin-top:6px}
+#daypanel #source101 select{appearance:none;padding:0 25px 0 8px;background:#fffdf6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23885737' stroke-width='1.55' fill='none'/%3E%3C/svg%3E") right 9px center/11px auto no-repeat;cursor:pointer}
+#about #basis101~p a{display:inline}
+#daypanel [hidden]{display:none!important}
+@media(min-width:701px){#daypanel{width:322px;overflow:auto;max-height:calc(93dvh - 69px)}}
+#daypanel .dials{padding:11px 15px 13px}
+#daypanel label{height:32px;grid-template-columns:31px 1fr 77px}
+#read101{padding:0 20px 5px 13px;display:grid;align-items:center;grid-template-columns:35% 1fr;gap:14px}
+#read101 svg{display:block;width:100%;height:92px;stroke:none}
+#read101 .meta101{letter-spacing:.04em;color:#63442d;font-size:12px;margin-bottom:5px}
+.angle101{display:flex;justify-content:space-between;align-items:center;line-height:1.85}
+.angle101 b{font:600 14px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#modes101{display:flex;gap:20px;border-bottom:1px solid #af916744;margin-bottom:9px}
+#modes101 button{padding:1px 1px 7px;letter-spacing:.08em;border-bottom:2px solid transparent}
+#modes101 button[aria-pressed=true]{color:#8d412c;border-color:currentColor;font-weight:bold}
+#calendar101{display:grid;grid-template-columns:1.32fr 1fr 36px;gap:5px;align-items:center}
+#daypanel #calendar101 input,#daypanel select{color:#543b2a;background:#fffdf6;appearance:auto;min-width:0;width:100%;padding:2px 4px;border:1px solid #b4946e66;border-radius:6px;font:12px system-ui,sans-serif;touch-action:auto;user-select:text;height:31px}
+#daypanel input:focus-visible,#daypanel select:focus-visible,#daypanel button:focus-visible{outline:2px solid #9b5632;outline-offset:1px}
+#now101{color:#913c29;justify-content:center}
+#daypanel #tick101{display:block;height:30px}
+#daypanel #source101{grid-template-columns:31px 1fr;height:34px}
+#shadow101{color:#78543c;font:12px/1.4 system-ui,sans-serif;text-align:center;padding:6px 0;margin-bottom:5px;border-radius:8px;background:#a26c2310}
+@media(max-width:700px),(max-height:650px){
+ #daypanel{max-height:72dvh}
+ #read101{grid-template-columns:60px 1fr;padding:0 16px 6px}
+ #read101 svg{height:58px}
+ #read101 .meta101{margin-bottom:2px;font-size:11px}
+ #read101 .angle101{display:inline;font-size:0}
+ #read101 .angle101 b{font-size:13px;padding-right:11px}
+ #read101 .angle101:last-child:before{content:"高度 ";font-size:11px}
+ #daypanel .dials{padding:8px 12px}
+ #daypanel label{height:28px}
+ #daypanel .actions{margin-top:4px;padding-top:6px}
+ #daypanel .actions button{padding:0 9px}
+}
+@media(max-height:610px) and (orientation:landscape){#daypanel{width:310px;max-height:82dvh}}
 #boot{z-index:110;overflow:auto;padding:16px;max-height:100dvh}
 #boot span{letter-spacing:.06em;line-height:1.8}
 #boot[data-error] img{width:min(440px,65vw,51vh)}

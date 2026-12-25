@@ -1,5 +1,7 @@
 (function(){
  'use strict';
+ var direct=new URLSearchParams(location.search).get('view')
+ if(!location.hash&&direct&&/^(face-id[0-9]{1,2}-clay|altar-clay|head-[123])$/.test(direct))history.replaceState(null,'','#'+direct)
  var boot=document.getElementById('boot'), phase=document.getElementById('phase');
  var localFile=location.protocol === 'file:';
  try{
@@ -20,6 +22,7 @@
    var address=new URL(location.href);
    address.searchParams.set('retry',String(Date.now()));
    reload.href=address.href;actions.appendChild(reload);
+
    if(!localFile&&navigator.clipboard&&navigator.clipboard.writeText){
      var copy=document.createElement('button');copy.type='button';copy.textContent='复制地址';
      copy.onclick=function(){navigator.clipboard.writeText(location.href).then(function(){copy.textContent='已复制'},function(){copy.textContent='请复制地址栏链接'})};
@@ -40,7 +43,7 @@
    if(!document.body.contains(boot))document.body.appendChild(boot);
    Array.prototype.forEach.call(document.querySelectorAll('dialog[open]'),function(d){if(d.close)d.close()});
    var msg=errors[code]||errors.init;
-   boot.setAttribute('data-error',code);phase.textContent=msg[0];note.textContent=msg[1];
+   boot.setAttribute('data-error',code);phase.textContent=msg[0];note.textContent=info&&info.login?info.message:msg[1];
    var summary=document.createElement('summary');summary.textContent='错误详情';detail.appendChild(summary);
    detail.appendChild(document.createTextNode(code+' · '+String(info&&info.message||info||msg[0]).slice(0,590)));
    detail.hidden=false;options()
@@ -49,7 +52,7 @@
  function wait(){
    clearTimeout(timer);
    if(!document.hidden&&!stopped&&!isReady)timer=setTimeout(function(){
-     note.textContent='仍在等待第一帧。可以继续等待，也可以重新加载三维。';options()
+     note.textContent='正在等待三维资源。可继续等待或重新连接。';options()
    },15000)
  }
  function ready(){
@@ -77,3 +80,33 @@
  canvas.addEventListener('webglcontextlost',function(){fail('lost')});
  start.canvas=canvas;start.context=gl;label('正在读取三维场景…')
 })();
+if(!window.templeStart.stopped){
+ const match=location.hash.match(/^#(?:face|figure|hand)-(id(\d+))(?:-[rl])?(?:-clay)?$/)
+ const groups={"id29": 7, "id30": 7, "id31": 6, "id32": 6, "id33": 6, "id34": 6, "id35": 8, "id36": 8, "id37": 8, "id38": 8, "id64": 5, "id65": 5, "id66": 5, "id67": 5, "id39": 7, "id40": 7, "id41": 6, "id42": 6, "id43": 8, "id44": 8, "id59": 5, "id60": 5, "id61": 5, "id62": 5, "id63": 5, "id27": 7, "id28": 7, "id45": 5, "id49": 5, "id54": 0, "id57": 4}, cards=[27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67]
+ Object.assign(groups,{id0:1,id5:2,id10:3})
+ const preload=[]
+ if(match && Object.hasOwnProperty.call(groups,match[1])){
+  preload.push(groups[match[1]])
+  if(cards.includes(+match[2]))preload.push('card32-'+match[2])
+  const p=document.getElementById('phase')
+  if(p)p.textContent='正在读取第 '+match[2]+' 号造像…'
+ }else if(/^#(?:altar(?:-clay)?|beam58)$/.test(location.hash)){
+  preload.push('portrait',2)
+  if(!location.hash.endsWith('-clay'))preload.push('trim')
+ }
+  const loadHall=attempt=>{
+  const s=document.createElement('script')
+  s.src="app.js?v=f48f047d3929"+(attempt?'&retry=1':'');s.fetchPriority='high'
+  s.onerror=()=>attempt?window.templeStart.fail('script'):setTimeout(()=>loadHall(1),350)
+  document.head.appendChild(s)
+ }
+ loadHall(0)
+ for(const key of preload){
+  const l=document.createElement('link')
+  l.rel='preload';l.as='fetch';l.href='assets/clay/'+key+'.z?v=74';l.crossOrigin='anonymous'
+  document.head.appendChild(l)
+ }
+ if(!match)for(const name of ["foot.webp", "mineral.webp", "plaque.webp", "plate.webp", "relief.webp", "timber.webp"]){
+  const l=document.createElement('link');l.rel='preload';l.as='image';l.href='assets/base/'+name;l.crossOrigin='anonymous';document.head.appendChild(l)
+ }
+ }
