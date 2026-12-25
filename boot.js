@@ -85,7 +85,18 @@ if(!window.templeStart.stopped){
  const groups={"id29": 7, "id30": 7, "id31": 6, "id32": 6, "id33": 6, "id34": 6, "id35": 8, "id36": 8, "id37": 8, "id38": 8, "id64": 5, "id65": 5, "id66": 5, "id67": 5, "id39": 7, "id40": 7, "id41": 6, "id42": 6, "id43": 8, "id44": 8, "id59": 5, "id60": 5, "id61": 5, "id62": 5, "id63": 5, "id27": 7, "id28": 7, "id45": 5, "id49": 5, "id54": 0, "id57": 4}, cards=[27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 54, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67]
  Object.assign(groups,{id0:1,id5:2,id10:3})
  const preload=[]
- if(match && Object.hasOwnProperty.call(groups,match[1])){
+ if(/^#inscription-[1-4]$/.test(location.hash)){
+  const ink=document.createElement('link')
+  ink.rel='preload';ink.as='image';ink.href='assets/fine/soffit-8f0a5dcc4088.webp'
+  document.head.appendChild(ink)
+ }else if(location.hash==='#donor'||location.hash==='#figure-id68'){
+  for(const file of ['dizi90.z','recess90.z','dizi90.webp','diziGlaze90.webp']){
+   const part=document.createElement('link')
+   part.rel='preload';part.href='assets/clay/'+file
+   if(file.endsWith('.z')){part.as='fetch';part.crossOrigin='anonymous'}else part.as='image'
+   document.head.appendChild(part)
+  }
+ }else if(match && !/^id(?:39|4[0-4])$/.test(match[1]) && Object.hasOwnProperty.call(groups,match[1])){
   preload.push(groups[match[1]])
   if(cards.includes(+match[2]))preload.push('card32-'+match[2])
   const p=document.getElementById('phase')
@@ -95,7 +106,7 @@ if(!window.templeStart.stopped){
   if(location.hash.endsWith('-clay'))preload.push('portrait')
   if(!location.hash.endsWith('-clay')){
    const right=location.hash==='#beam58'
-   for(const file of ['fine/altar-fa94c1a4625d.webp',...(right?['clay/head10.webp?v=74','clay/maitreya.webp']:['clay/head5.webp?v=74','clay/shakyamuni.webp'])]){
+   for(const file of ['fine/altar-d10be036b8f4.webp',...(right?['clay/head10.webp?v=74','clay/maitreya.webp']:['clay/head5.webp?v=74','clay/shakyamuni.webp'])]){
     const l=document.createElement('link')
     l.rel='preload';l.as='image';l.href='assets/'+file
     document.head.appendChild(l)
@@ -104,7 +115,7 @@ if(!window.templeStart.stopped){
  }
   const loadHall=attempt=>{
   const s=document.createElement('script')
-  s.src="app.js?v=6a7266a2c6ba"+(attempt?'&retry=1':'');s.fetchPriority='high'
+  s.src="app.js?v=048927f260e7"+(attempt?'&retry=1':'');s.fetchPriority='high'
   s.onerror=()=>attempt?window.templeStart.fail('script'):setTimeout(()=>loadHall(1),350)
   document.head.appendChild(s)
  }

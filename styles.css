@@ -272,26 +272,6 @@ body.assembly aside hr{width:1px;height:17px;margin:0 2px}
 @media(max-width:510px){.studio #picker:not(:empty),.altar #picker:not(:empty){max-width:97vw;overflow-x:auto;scrollbar-width:none}
 .studio #picker button,.altar #picker button{font-size:clamp(10px,2.7vw,12px);padding:9px clamp(4px,1.52vw,8px);letter-spacing:0;flex:none}
 #picker .groupview{padding-left:6px}.detail #picker .inspect{margin-left:0;padding-left:6px;border-left:0}}
-@media(max-width:366px) and (orientation:portrait){
- body.detail #picker:has(.groupview){top:calc(3% + 51px);width:280px;flex-wrap:wrap;justify-content:center;border-radius:17px;padding:3px}
- body.detail #picker:has(.groupview) button{font-size:12px;margin:0;border:0;padding:7px 0!important}
- body.detail #picker:has(.groupview) button:nth-child(-n+6){flex:1 0 14%}
- body.detail #picker:has(.groupview) :is(button:nth-child(3),button:nth-child(4)){flex-basis:22%}
- body.detail #picker:has(.groupview) button:nth-child(n+7){flex-basis:29%}
-}
-@media(max-width:366px) and (orientation:portrait){
- body.detail #picker:has(.groupview):not(:empty){top:calc(3% + 39px)}
- body.detail #picker:has(.groupview) button:nth-child(n+7){flex:1 0 23%}
-}
-@media(max-height:600px) and (orientation:landscape) and (max-width:1100px){
- body.detail #picker:has(.groupview):not(:empty){
-  left:1.2%;top:2%;transform:none;bottom:auto;max-width:calc(98vw - 215px);
-  overflow-x:auto;scrollbar-width:none;padding:3px;flex-wrap:nowrap
- }
- body.detail #picker:has(.groupview) button{font-size:clamp(10px,1.82vw,12px);letter-spacing:0;flex:none;padding:6px clamp(3px,calc(3vw - 14px),9px)!important;margin:0}
-}
-
-
 .studio #picker.individual{align-items:center}
 #picker.individual button:is(:hover,:focus-visible){background:#fff4da;color:#803621}
 #figureLabel{background:#fff7e7;color:#823723;font-weight:bold;padding:9px 14px;border-radius:28px;font-size:14px}
@@ -421,3 +401,49 @@ body:is(.altar,.studio) #picker button{white-space:nowrap}
 }
 #resourceNote[data-stream]{pointer-events:none;top:auto;bottom:0;left:0;width:100%;height:2px;transform-origin:left;transform:scaleX(var(--loaded,0));background:#c68c55;border:0;border-radius:0;box-shadow:none;overflow:hidden;padding:0;transition:transform .22s}
 #resourceNote[data-stream] span{position:absolute;clip-path:inset(50%)}
+
+/* Text actions in the dark selector must retain a complete, legible hover state. */
+body.detail #picker:not(:empty){background:rgba(35,26,20,.9);gap:2px;align-items:center;box-shadow:0 2px 9px #26190f14}
+body.detail #picker button:is(.inspect,.match,.groupview,.return110,.topic110){color:#ffdda6;border:0;margin:0;border-radius:22px}
+body.detail #picker button:not(.active):is(:hover,:focus-visible){color:#5b2d1b;background:#f4e5cd;border-color:transparent}
+body.detail #picker button.active:is(:hover,:focus-visible){color:#792f1b;background:#fff9ec}
+body.detail #picker button:focus-visible,nav button:focus-visible,#tools button:focus-visible{outline:2px solid #cd824e;outline-offset:-3px}
+body.detail #picker button.return110{display:inline-flex;align-items:center;gap:3px}
+body.detail #picker .return110 svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+body.detail:is(.studio,.altar) #picker:not(:empty){width:max-content;max-width:95vw;flex-flow:row wrap;justify-content:center;left:50%;transform:translateX(-50%);bottom:auto;top:5%;padding:5px;border-radius:24px}
+body.detail:is(.studio,.altar) #picker button{padding:9px 10px;flex:0 0 auto;letter-spacing:.03em;font-size:13px}
+body.detail:is(.studio,.altar) #picker button.topic110:not(:hover):not(:focus-visible){background:#ffffff0e}
+@media(max-width:1500px){
+ body.detail:is(.studio,.altar) #picker:not(:empty){top:calc(5% + 78px)}
+}
+@media(max-width:1170px){
+ body.detail:is(.studio,.altar) #picker:not(:empty){top:calc(5% + 63px)}
+ body.detail:is(.studio,.altar) #picker button{padding:9px 8px;font-size:12px}
+}
+@media(max-width:850px){
+ body.detail:is(.studio,.altar) #picker:not(:empty){top:calc(5% + 54px);padding:3px;gap:1px;border-radius:18px}
+ body.detail:is(.studio,.altar) #picker button{padding:8px 7px;font-size:clamp(11px,2.96vw,12px);letter-spacing:0}
+}
+@media(max-width:560px){
+ body.detail:is(.studio,.altar) #picker:not(:empty){top:calc(2.5% + 46px)}
+ body.detail:is(.studio,.altar) #picker button{padding:8px 6px}
+}
+@media(min-width:1300px) and (max-width:1500px){
+ body.detail:is(.studio,.altar) #picker:not(:empty){top:5%;max-width:calc(92vw - 650px)}
+ body.detail:is(.studio,.altar) #picker button{font-size:12px;padding-inline:7px}
+}
+@media(max-width:425px){
+ body.detail:is(.studio,.altar) #picker button{padding:8px 5px;flex:auto}
+ body.detail:is(.studio,.altar) #picker:not(:empty){border-radius:17px}
+ body.detail:is(.studio,.altar) #picker.individual #figureLabel{white-space:nowrap}
+}
+@media(max-height:650px) and (min-width:790px){
+ body.detail:is(.studio,.altar) header{display:none}
+ body.detail:is(.studio,.altar) #picker:not(:empty){transform:none;left:1.5vw;top:2%;max-width:calc(94vw - 281px);gap:1px;padding:3px}
+ body.detail:is(.studio,.altar) #picker button{font-size:12px;padding:8px 6px}
+}
+@media(max-height:510px) and (max-width:789px){
+ body.detail:is(.studio,.altar) #picker:not(:empty){top:calc(2% + 43px)}
+}
+#about .trans110{border-left:2px solid #b6845d;padding:0 0 0 12px;margin:18px 0}
+#about .trans110 p{line-height:1.85;margin:6px 0;letter-spacing:.04em}
