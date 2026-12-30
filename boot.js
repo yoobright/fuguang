@@ -64,6 +64,7 @@
  window.addEventListener('error',function(e){if(!isReady&&e.target===window&&e.message)fail('init',e.error||e.message)});
  window.addEventListener('unhandledrejection',function(e){if(!isReady)fail('init',e.reason)});
  document.addEventListener('visibilitychange',wait);wait();
+window.templeStart.small115=location.protocol!=="file:" && /^(?:#(?:hall|bracket|interbay|corner-set))?$/.test(location.hash)
  label('正在建立 WebGL 2 画布…');
  var reason='',gl,canvas;
  function problem(event){if(event.statusMessage)reason=event.statusMessage}
@@ -124,16 +125,6 @@ if(!window.templeStart.stopped){
   }
  }
   if(/^#(?:shrine|altar|donor|figure|head|face|hand|beam|inscription|column|parts|west|entry)/.test(location.hash)&&location.protocol!=="file:"){const asset=document.createElement("link");asset.rel="preload",asset.as="fetch",asset.crossOrigin="anonymous",asset.href="assets/base/altar-f2455823b3d9.bin",document.head.appendChild(asset),window.templeStart.aperture148=!0}
-const firstView115=location.protocol!=="file:" && /^(?:#(?:hall|bracket|interbay|corner-set))?$/.test(location.hash)
- window.templeStart.small115=firstView115
- for(const base of ['plaque','relief','foot','plate','mineral','timber']){
-  const image=document.createElement('link')
-  image.rel='preload'
-  image.as='image'
-  image.href='assets/base/'+base+(firstView115?'115':'')+'.webp'
-  image.crossOrigin='anonymous'
-  document.head.appendChild(image)
- }
 const loadHall=attempt=>{
   const s=document.createElement('script')
   s.src="app.js?v=0d6a21f1d12a"+(attempt?'&retry=1':'');s.fetchPriority='high'
