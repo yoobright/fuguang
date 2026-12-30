@@ -135,7 +135,7 @@ if(!window.templeStart.stopped){
  }
 const loadHall=attempt=>{
   const s=document.createElement('script')
-  s.src="app.js?v=d2d41b83a3ce"+(attempt?'&retry=1':'');s.fetchPriority='high'
+  s.src="app.js?v=f9661a0d656a"+(attempt?'&retry=1':'');s.fetchPriority='high'
   s.onerror=()=>attempt?window.templeStart.fail('script'):setTimeout(()=>loadHall(1),350)
   document.head.appendChild(s)
  }
