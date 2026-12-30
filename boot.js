@@ -113,9 +113,19 @@ if(!window.templeStart.stopped){
    }
   }
  }
-  const loadHall=attempt=>{
+  const firstView115=location.protocol!=="file:" && /^(#hall)?$/.test(location.hash)
+ window.templeStart.small115=firstView115
+ for(const base of ['plaque','relief','foot','plate','mineral','timber']){
+  const image=document.createElement('link')
+  image.rel='preload'
+  image.as='image'
+  image.href='assets/base/'+base+(firstView115?'115':'')+'.webp'
+  image.crossOrigin='anonymous'
+  document.head.appendChild(image)
+ }
+const loadHall=attempt=>{
   const s=document.createElement('script')
-  s.src="app.js?v=f60e02d94ac5"+(attempt?'&retry=1':'');s.fetchPriority='high'
+  s.src="app.js?v=384bfe14b21d"+(attempt?'&retry=1':'');s.fetchPriority='high'
   s.onerror=()=>attempt?window.templeStart.fail('script'):setTimeout(()=>loadHall(1),350)
   document.head.appendChild(s)
  }
