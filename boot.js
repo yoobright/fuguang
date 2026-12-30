@@ -64,7 +64,7 @@
  window.addEventListener('error',function(e){if(!isReady&&e.target===window&&e.message)fail('init',e.error||e.message)});
  window.addEventListener('unhandledrejection',function(e){if(!isReady)fail('init',e.reason)});
  document.addEventListener('visibilitychange',wait);wait();
-window.templeStart.small115=location.protocol!=="file:" && /^(?:#(?:hall|bracket|interbay|corner-set))?$/.test(location.hash)
+window.templeStart.small115=location.protocol!=="file:" && /^(?:#(?:hall|west|bracket|interbay|corner-set))?$/.test(location.hash)
  label('正在建立 WebGL 2 画布…');
  var reason='',gl,canvas;
  function problem(event){if(event.statusMessage)reason=event.statusMessage}
@@ -124,10 +124,10 @@ if(!window.templeStart.stopped){
    }
   }
  }
-  if(/^#(?:shrine|altar|donor|figure|head|face|hand|beam|inscription|column|parts|west|entry)/.test(location.hash)&&location.protocol!=="file:"){const asset=document.createElement("link");asset.rel="preload",asset.as="fetch",asset.crossOrigin="anonymous",asset.href="assets/base/altar-f2455823b3d9.bin",document.head.appendChild(asset),window.templeStart.aperture148=!0}
+  if(/^#(?:shrine|altar|donor|figure|head|face|hand|beam|inscription|column|parts|west.+|entry)/.test(location.hash)&&location.protocol!=="file:"){const asset=document.createElement("link");asset.rel="preload",asset.as="fetch",asset.crossOrigin="anonymous",asset.href="assets/base/altar-f2455823b3d9.bin",document.head.appendChild(asset),window.templeStart.aperture148=!0}
 const loadHall=attempt=>{
   const s=document.createElement('script')
-  s.src="app.js?v=84787090d96e"+(attempt?'&retry=1':'');s.fetchPriority='high'
+  s.src="app.js?v=f81f2534497c"+(attempt?'&retry=1':'');s.fetchPriority='high'
   s.onerror=()=>attempt?window.templeStart.fail('script'):setTimeout(()=>loadHall(1),350)
   document.head.appendChild(s)
  }
