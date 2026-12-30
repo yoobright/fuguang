@@ -101,6 +101,16 @@ if(!window.templeStart.stopped){
   if(cards.includes(+match[2]))preload.push('card32-'+match[2])
   const p=document.getElementById('phase')
   if(p)p.textContent='正在读取第 '+match[2]+' 号造像…'
+ }else if(/^#shrine-(?:near|view)-[0-4]$/.test(location.hash)){
+  const k=Number(location.hash.slice(-1))
+  preload.push(k)
+  if(k===1||k===3){
+   for(const file of k===1?['head0.webp?v=74','amitabha.webp']:['head10.webp?v=74','maitreya.webp']){
+     const l=document.createElement('link')
+     l.rel='preload';l.as='image';l.href='assets/clay/'+file
+     document.head.appendChild(l)
+   }
+  }
  }else if(/^#(?:altar(?:-clay)?|shrine|beam58)$/.test(location.hash)){
   preload.push(location.hash==='#beam58'?3:2)
   if(location.hash.endsWith('-clay'))preload.push('portrait')
@@ -125,7 +135,7 @@ if(!window.templeStart.stopped){
  }
 const loadHall=attempt=>{
   const s=document.createElement('script')
-  s.src="app.js?v=3089baa8b73a"+(attempt?'&retry=1':'');s.fetchPriority='high'
+  s.src="app.js?v=3fa0aa3b3d01"+(attempt?'&retry=1':'');s.fetchPriority='high'
   s.onerror=()=>attempt?window.templeStart.fail('script'):setTimeout(()=>loadHall(1),350)
   document.head.appendChild(s)
  }
