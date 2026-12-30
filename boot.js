@@ -123,7 +123,8 @@ if(!window.templeStart.stopped){
    }
   }
  }
-  const firstView115=location.protocol!=="file:" && /^(?:#(?:hall|bracket|interbay|corner-set))?$/.test(location.hash)
+  if(/^#(?:shrine|altar|donor|figure|head|face|hand|beam|inscription|column|parts|west|entry)/.test(location.hash)&&location.protocol!=="file:"){const asset=document.createElement("link");asset.rel="preload",asset.as="fetch",asset.crossOrigin="anonymous",asset.href="assets/base/altar-f2455823b3d9.bin",document.head.appendChild(asset),window.templeStart.aperture148=!0}
+const firstView115=location.protocol!=="file:" && /^(?:#(?:hall|bracket|interbay|corner-set))?$/.test(location.hash)
  window.templeStart.small115=firstView115
  for(const base of ['plaque','relief','foot','plate','mineral','timber']){
   const image=document.createElement('link')
@@ -135,7 +136,7 @@ if(!window.templeStart.stopped){
  }
 const loadHall=attempt=>{
   const s=document.createElement('script')
-  s.src="app.js?v=9a105f8aff97"+(attempt?'&retry=1':'');s.fetchPriority='high'
+  s.src="app.js?v=b89090e7a5b9"+(attempt?'&retry=1':'');s.fetchPriority='high'
   s.onerror=()=>attempt?window.templeStart.fail('script'):setTimeout(()=>loadHall(1),350)
   document.head.appendChild(s)
  }
