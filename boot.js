@@ -136,7 +136,7 @@ const firstView115=location.protocol!=="file:" && /^(?:#(?:hall|bracket|interbay
  }
 const loadHall=attempt=>{
   const s=document.createElement('script')
-  s.src="app.js?v=417d4492f577"+(attempt?'&retry=1':'');s.fetchPriority='high'
+  s.src="app.js?v=0d6a21f1d12a"+(attempt?'&retry=1':'');s.fetchPriority='high'
   s.onerror=()=>attempt?window.templeStart.fail('script'):setTimeout(()=>loadHall(1),350)
   document.head.appendChild(s)
  }
