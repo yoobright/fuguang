@@ -4,13 +4,15 @@ header,nav,aside,footer,#tools,#dir,#hint{position:fixed;display:flex;align-item
 @media(max-width:580px){nav{width:94%;justify-content:space-between}nav button{flex:1;padding:0;font-size:11px;flex-direction:column;gap:3px;height:56px}#dir svg{width:59px;height:59px}aside button{width:35px;height:35px}aside hr{display:none}#hint{bottom:3%}header{top:3%}#tools{top:12%}aside{top:79%}footer{display:none}}
 .detail header,.detail footer,.detail #hint{color:white;text-shadow:0 1px 6px #251b12}.detail small{color:#f7edde}nav button{padding:0 clamp(11px,1.3vw,25px)}
 button.active,button.active:hover{color:#fff9eb;background:#913c29}
-#picker:not(:empty){display:flex;position:fixed;left:50%;transform:translateX(-50%);top:5%;background:#231710b8;color:#fffcf1;padding:5px;border-radius:25px;border:1px solid #fff6;box-shadow:0 3px 12px #31190522;white-space:nowrap;backdrop-filter:blur(10px)}
+#picker:not(:empty){display:flex;position:fixed;left:50%;transform:translateX(-50%);top:5%;background:#251b15db;color:#fffcf1;padding:5px;border-radius:25px;border:1px solid #fff6;box-shadow:0 3px 12px #31190522;white-space:nowrap}
 #picker button{padding:10px 16px;border-radius:22px;font-size:13px;letter-spacing:.08em}
 #picker button.active{background:#fff8e8;color:#8a3823;font-weight:bold}
 #tools #compare{width:auto;border-radius:24px;padding:0 16px;font-weight:bold;gap:7px}
 .detail header,.detail footer,.detail #hint{pointer-events:none;text-shadow:0 1px 5px #281609,0 0 12px #160d07}
-.detail #dir{background:#fff8eaad;border-radius:50%;transform:scale(.84)}
-.detail:after{content:"";pointer-events:none;position:fixed;inset:0;background:linear-gradient(#1f100952,transparent 18%,transparent 79%,#1709026b);z-index:0}
+.detail #dir{width:78px;height:78px}
+.detail:before,.detail:after{content:"";pointer-events:none;position:fixed;left:0;right:0;z-index:0}
+.detail:before{top:0;height:18%;background:linear-gradient(#1f100952,transparent)}
+.detail:after{bottom:0;height:21%;background:linear-gradient(transparent,#1709026b)}
 #dir,#hint,#tools,aside,nav,footer,header,#picker{z-index:1}
 #archive{padding:0;border:0;max-width:96vw;max-height:94dvh;width:min(1320px,94vw);height:91dvh;border-radius:16px;background:#211c17;color:#fff9ec;overflow:hidden}
 #archive[open]{display:grid;grid-template-columns:1fr min(320px,29vw);grid-template-rows:1fr}
@@ -447,3 +449,17 @@ body.detail:is(.studio,.altar) #picker button.topic110:not(:hover):not(:focus-vi
 }
 #about .trans110{border-left:2px solid #b6845d;padding:0 0 0 12px;margin:18px 0}
 #about .trans110 p{line-height:1.85;margin:6px 0;letter-spacing:.04em}
+
+#needle{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform;pointer-events:none}
+#needle{display:flex;contain:strict}
+
+footer{width:100px;pointer-events:none;contain:layout style}
+footer span{width:100%;border-width:0 0 1px;transform-origin:100% 100%}
+footer b,footer span,footer i{will-change:transform}
+footer i,footer::after{position:absolute;bottom:0;left:0;height:6px;width:1px;background:currentColor}
+footer::after{content:"";left:auto;right:0}
+
+.detail #dir>svg,.detail #needle{position:absolute;inset:8%;width:84%;height:84%}
+.detail #dir>svg{background:#fff8eaad;border-radius:50%}
+.detail #needle svg{width:100%;height:100%}
+@media(max-width:580px){.detail #dir{width:59px;height:59px}}
