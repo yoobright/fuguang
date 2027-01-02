@@ -5407,7 +5407,7 @@ const finish162=new WeakMap;let quick162=null;let queue164,ready164=!1,gate164=!
 function prep162(){const top=crown201(),outside=(top||exterior142()&&(re<3||re===5))&&Nh.value<=.001,broad=outside&&(top&&(zoom142()<1.225||density142()<(quick162?120:95)||top201())||(re===0||re===1)&&(survey194()||density142()<(quick162?120:95)||quick162&&covered176())||(bracket194()||re===5)&&zoom142()<(quick162===!1?1.16:1.245));if(gate164=!1,!(outside&&quick162!==null&&(Si||X()))){if(quick162===null){used164=broad,quick162=broad;return}if(quick162&&!broad&&!ready164&&Qr&&outside){gate164=!0,!active164&&!Si&&!X()&&(active164=!0,idle164(pump164));return}if(broad)used164=true;quick162=broad}}let active533=null;const over533=new Map([[zt.beam,zt.stockBox.id-.25],[zt.paving,zt.stockRound.id+.5],[zt.renderCoat,zt.stockRound.id+.7]]),under533=new Map([[zt.stockBox,zt.beam.id+.07],[zt.stockPillar,zt.beam.id+.12],[zt.stockRound,zt.beam.id+.21]]);function drawOrder533(){active533=null,!(!exterior142()||ko>1e-4||qt)&&(R.position.y>12.8&&survey194()?active533=over533:R.position.y<6.85&&macro142()&&fabric142()&&Ie!==1&&(active533=under533))}Pt.setOpaqueSort((a,b)=>{const m=a.material,n=b.material;return a.groupOrder-b.groupOrder||a.renderOrder-b.renderOrder||(m!==n?active533?(active533.get(m)??m.id)-(active533.get(n)??n.id):m.id-n.id:0)||a.z-b.z||a.id-b.id});
 function stock162(k,m){const lo=m.clone();finish162.set(m,lo),lo.customProgramCacheKey=()=>k===1||k===2?"post231":m.customProgramCacheKey()+"-span162",lo.onBeforeCompile=function(g,r){g.lod143=!0,m.onBeforeCompile.call(this,g,r)}}stock162(0,zt.stockBox),stock162(1,zt.stockPillar),stock162(2,zt.stockRound);
 stock162(3,zt.beam);
-const tiny609=new Map;let overview609=!1;if(handheld437)for(const original of[zt.beam,zt.paving,zt.renderCoat,zt.course]){const clone=original.clone();clone.customProgramCacheKey=()=>original.customProgramCacheKey()+"-overview609",clone.onBeforeCompile=function(g,r){g.over609=!0,original===zt.beam&&(g.lod143=!0),original.onBeforeCompile.call(this,g,r)},tiny609.set(original,clone)}let started615=null,active615=!1;const hot615=new Set,example615=new Map;function choose609(m){const lite=tiny609.get(m),to=choose184(m)&&finish162.get(m)||m;return!lite||!started615||!exterior142()?to:overview609?lite:hot615.has(to)||m===zt.beam&&ready164&&to===m?to:lite}function cool615(){return Si||X()||document.hidden||e.stopped||Fe.isContextLost()||active164}function warm615(){if(active615=!1,!(overview609||!started615||cool615()||!Qr||!exterior142())){example615.size||T.traverse(g=>{g.isMesh&&tiny609.has(g.material)&&!example615.has(g.material)&&example615.set(g.material,g)});for(const m of tiny609.keys()){const sample=example615.get(m);if(!sample)continue;const to=choose184(m)&&finish162.get(m)||m;if(hot615.has(to)||m===zt.beam&&ready164&&to===m)continue;const copy=Object.create(sample),group=new Xi;copy.material=to,group.children.push(copy),active615=!0;const done=()=>{hot615.add(to),active615=!1,S.dirty=!0};try{Pt.extensions.has("KHR_parallel_shader_compile")?Pt.compileAsync(group,R,T).then(done,done):(Pt.compile(group,R,T),requestAnimationFrame(done))}catch{done()}return}}}function request615(){if(handheld437&&(overview609=quick162&&survey194()&&!qt&&Nh.value<.001,started615===null&&(started615=overview609),!(!started615||active615||overview609||!Qr||!exterior142()||cool615())))for(const m of tiny609.keys()){const to=choose184(m)&&finish162.get(m)||m;if(!hot615.has(to)&&!(m===zt.beam&&ready164&&to===m)){active615=!0,idle164(warm615);break}}}
+const tiny609=new Map;let overview609=!1;for(const original of[zt.beam,zt.paving,zt.renderCoat,zt.course]){const clone=original.clone();clone.customProgramCacheKey=()=>original.customProgramCacheKey()+"-overview609",clone.onBeforeCompile=function(g,r){g.over609=!0,original===zt.beam&&(g.lod143=!0),original.onBeforeCompile.call(this,g,r)},tiny609.set(original,clone)}let started615=null,active615=!1;const hot615=new Set,example615=new Map;function choose609(m){const lite=tiny609.get(m),to=choose184(m)&&finish162.get(m)||m;return!lite||!started615||!exterior142()?to:overview609?lite:hot615.has(to)||m===zt.beam&&ready164&&to===m?to:lite}function cool615(){return Si||X()||document.hidden||e.stopped||Fe.isContextLost()||active164}function warm615(){if(active615=!1,!(overview609||!started615||cool615()||!Qr||!exterior142())){example615.size||T.traverse(g=>{g.isMesh&&tiny609.has(g.material)&&!example615.has(g.material)&&example615.set(g.material,g)});for(const m of tiny609.keys()){const sample=example615.get(m);if(!sample)continue;const to=choose184(m)&&finish162.get(m)||m;if(hot615.has(to)||m===zt.beam&&ready164&&to===m)continue;const copy=Object.create(sample),group=new Xi;copy.material=to,group.children.push(copy),active615=!0;const done=()=>{hot615.add(to),active615=!1,S.dirty=!0};try{Pt.extensions.has("KHR_parallel_shader_compile")?Pt.compileAsync(group,R,T).then(done,done):(Pt.compile(group,R,T),requestAnimationFrame(done))}catch{done()}return}}}function request615(){if((overview609=quick162&&(survey194()||bracket194()&&zoom142()<1.245&&2*at.getDistance()*Math.tan(R.fov*Math.PI/360)/R.zoom>(overview609?2.62:2.78))&&!qt&&Nh.value<.001,started615===null&&(started615=overview609),!(!started615||active615||overview609||!Qr||!exterior142()||cool615())))for(const m of tiny609.keys()){const to=choose184(m)&&finish162.get(m)||m;if(!hot615.has(to)&&!(m===zt.beam&&ready164&&to===m)){active615=!0,idle164(warm615);break}}}
 
 const minor184=new Map([[zt[0],1],[zt.foot,2],[zt.iron,4],[zt.stockBox,8],[zt.stockPillar,16],[zt.stockRound,32]]),bounds184=[],faces184=new Map;let need184=0,done184=0,show184=0;function tier209(){if(!bracket194()&&re!==5||ko>.001)return 57;const[bed,wall,post,beam,roof,box]=surfaces194(),aim=at.target,eye=R.position,x=Math.abs(aim.x),z=Math.abs(aim.z),side=x>16.42&&z>8.34,centre=fabric142()&&aim.y>5.52&&aim.y<6.975&&Math.max(x-8.225,z)>8.58&&eye.y<aim.y,test=(bit,ppm,enter)=>ppm>enter*(show184&bit?.84:1);let bits=0;return(test(1,bed,97)||test(1,beam,376))&&(bits|=1),test(8,Math.max(box,side?roof:0),side?175:centre?458:187)&&(bits|=8),test(16,post,centre?486:194)&&(bits|=16),test(32,roof,side?175:centre?457:206)&&(bits|=32),bits}
 function aim184(){request615();if(quick162&&(crown201()||re===5)&&!gate164){show184=need184=0;return}if(need184=0,!used164||(!exterior142()||re>2&&re!==5)&&!crown201()||Nh.value>.001){show184=63;return}if(Si||X())return;if(quick162&&!gate164&&(zoom142()<1.225||fabric142()||covered176())){show184=0;return}let bits=quick162&&!gate164?0:tier209();if(!bounds184.length){const put=(b,x,y,z,w,h,r)=>bounds184.push([b,new Sr(i(x-w,y-h,z-r),i(x+w,y+h,z+r))]);for(let x of[-17.075,-12.625,-7.575,-2.525,2.525,7.575,12.625,17.075])for(let z of[-8.85,-4.4,0,4.4,8.85])put(2,x,.096,z,.55,.167,.55);for(let x of[-10.1,-5.05,0,5.05,10.1])put(4,x,2.23,x?8.92:8.01,2.14,1.72,x?.21:1.23)}const lens=focal142();cone142();for(let[b,box]of bounds184)bits&b||!range142.intersectsBox(box)||lens>(b===4?132:106)*(show184&b?.83:1)*Math.max(.1,box.distanceToPoint(R.position))&&(bits|=b);need184=bits&~done184,show184=bits&done184,need184&&Qr&&!active164&&(active164=!0,idle164(pump164))}function next184(){if(!need184)return null;faces184.size||T.traverse(o=>{const b=minor184.get(o.material);b&&o.isInstancedMesh&&o.instanceColor&&faces184.set(b,o)});for(let[flag,mesh]of faces184)if(need184&flag)return mesh;return done184|=need184,null}function choose184(m){if(m===zt.scrim77)return used164;const b=minor184.get(m);return b?b>=8&&quick162||!(show184&b):quick162}
@@ -5576,13 +5576,60 @@ if(a625>=2.925&&a625<3.1){
         float h625=mark88.w-.067-.063*u625-.158*max(.0,u625-.164)+.012*wood625+.009*patch625;
         float hold625=smoothstep(-.135,.098,u625)*(1.-smoothstep(.212,.379,u625));
         float bare625=hold625*(1.-smoothstep(.013,.047,abs(h625)))*(1.-smoothstep(.003,.09,-member.y));
-        wash625=mix(wash625,vec3(.231,.166,.106),bare625);
+        wash625=mix(wash625,vec3(.338,.249,.165)*(.887+.51*patch625),bare625);
      }
    }
 
    diffuseColor.rgb=mix(diffuseColor.rgb,wash625*clamp(.939+.83*wood625+.72*patch625,.38,1.36),clamp(thin625,.07,.94)*stain78*exterior76);
  }
 }
+if(exterior76>.06&&(ang138>.5||petal138>.5||abs(mark88.x-4.)<.01||abs(mark88.x+3.11)<.006)){
+ float wood819=clamp(.65*grooves91+.28*coarse91+.416*patch76+.187*(wash76.g-.5)+.242*planed91.g,-.429,.483);
+ float soot819=.19*smoothstep(.31,.82,member.z)+.17*split91;
+ float edge819=clamp(.96+.823*wood819-soot819,.423,1.416);
+ float pale819=smoothstep(-.062,.311,wood819+.23*(ring.b-.5)+.129*grainEnd);
+ if(ang138>.5){
+    float hot819=smoothstep(.166,.428,mark88.z+.084*wood819);
+    float foot819=smoothstep(.511,.879,member.z)*grainEnd;
+    vec3 ash819=mix(vec3(.166,.109,.063),vec3(.268,.198,.134),.217+.327*hot819+.336*pale819);
+    ash819=mix(ash819,vec3(.245,.225,.192),.846*foot819);
+    diffuseColor.rgb=mix(diffuseColor.rgb,ash819*edge819,.426+.389*hot819);
+ }else if(petal138>.5){
+    float west823=step(9.127,fqDoorP.z)*(1.-step(.81,abs(fqDoorP.x-5.05)));
+    float arc823=abs(mark88.z);
+    float lip823=smoothstep(.044,.11,member.y)*(1.-smoothstep(.011,.082,mark88.w+.045*wood819));
+    float belly819=clamp(smoothstep(.33,.914,abs(member.z)+grainEnd)+.83*lip823,.0,1.)*smoothstep(.151,.318,arc823);
+    float pit823=min(min(abs(arc823-.287),abs(arc823-.394)),min(abs(arc823-.486),abs(arc823-.557)));
+    float wear823=clamp(.43+.31*pale819+.224*step(.0,mark88.z)+.126*timberInfo.g-.352*(1.-smoothstep(.001,.014,pit823+.004*wood819)),.12,.967);
+    vec3 tan823=mix(vec3(.256,.19,.113),vec3(.527,.398,.253),west823*(.52+.438*pale819));
+    diffuseColor.rgb=mix(diffuseColor.rgb,tan823*edge819,belly819*wear823);
+ }else if(abs(mark88.x+3.11)<.006&&abs(fqDoorP.x-5.05)<.111){
+    float return823=smoothstep(9.348,9.486,fqDoorP.z)*(1.-smoothstep(9.662,9.817,fqDoorP.z));
+    float cleft823=1.-smoothstep(.002,.013,abs(member.y+.015-.082*(fqDoorP.z-9.408)+.005*wood819));
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.316,.239,.139)*edge819*(1.-.857*cleft823),return823*(.512+.236*pale819));
+ }else if(abs(mark88.x-4.)<.01){
+    float cut819=grainEnd*smoothstep(.527,.589,abs(mark88.z));
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.138,.091,.05)*edge819,.872*cut819);
+ }
+}
+// Use the same exposed timber family in the overview and the high-resolution material.
+if(exterior76>.06&&abs(fqDoorP.x)>16.7&&abs(fqDoorP.z)>8.5&&abs(timberSides.x-1.)<.001){
+ if(abs(timberSides.z-.218)<.0006&&abs(mark88.x)<.001){
+    float low879=1.-step(.277407,timberSides.y);
+    float middle879=step(.279,timberSides.y),high879=1.-middle879-low879;
+    float tip879=dot(vec3(low879,middle879,high879),vec3(.4896,3.47383,4.06354))-mark88.z;
+    float opening879=smoothstep(.012,.36,tip879);
+    float patina879=clamp(.76*grooves91+.33*planed91.g+.47*rag91-.156*split91,-.344,.35);
+    float tonal879=.688*low879+.526*middle879+.879*high879;
+    float end879=1.-smoothstep(.02,.11,tip879);
+    vec3 heart879=vec3(.156,.109,.067)*clamp(.95+1.11*patina879-.23*split91,.455,1.415);
+    diffuseColor.rgb=mix(diffuseColor.rgb*vec3(1.026,.996,.951)*tonal879,heart879,.213*end879+.083*opening879);
+ }else if(ang138>.5&&abs(timberSides.z-.21)<.0007){
+    float fade879=smoothstep(.12,.417,mark88.z);
+    diffuseColor.rgb*=vec3(1.043,1.,.961)*(.796-.06*fade879+.036*rag91);
+ }
+}
+
 `+n.slice(b)}return n.slice(0,n.indexOf("vec2 dx128="))+n.slice(n.indexOf("if(solid138>.5){",n.indexOf("vec2 dx128=")))}
 
 function branch141(source,kind){let stack=[],open=!0,lines=[];const val=expr=>expr.split("||").some(term=>term.split("&&").every(pred=>{const m=pred.match(/(?:STOCK|LIME)_KIND\s*([!=])=\s*(\d+)/);if(!m)throw Error("Unsupported stock branch: "+pred);return m[1]==="!"?kind!=+m[2]:kind==+m[2]}));for(let line of source.split(`
